@@ -1,0 +1,1022 @@
+{
+  "_meta": {
+    "license": "Apache-2.0",
+    "note": "hgmlGpmMetricsGet_t uses the API-12 library layout (HGML_GPM_METRIC_MAX=250); API 13 declares 2052, a deliberate re-diff for a future library upgrade.",
+    "platform": "x86_64-linux (LP64)",
+    "provenance": "Independent clean-room reproduction; ABI facts (constant values, struct sizeof/offsetof) verified against the T-Head SAIL SDK (API 13) and the real libhgml.so exports. Derived facts only; no proprietary text."
+  },
+  "structs": {
+    "hgmlAccountingStats_t": {
+      "size": 56,
+      "fields": {
+        "gpuUtilization": 0,
+        "isRunning": 32,
+        "maxMemoryUsage": 8,
+        "memoryUtilization": 4,
+        "reserved": 36,
+        "startTime": 24,
+        "time": 16
+      }
+    },
+    "hgmlBAR1Memory_t": {
+      "size": 24,
+      "fields": {
+        "bar1Free": 8,
+        "bar1Total": 0,
+        "bar1Used": 16
+      }
+    },
+    "hgmlBlacklistDeviceInfo_t": {
+      "size": 148,
+      "fields": {
+        "pciInfo": 0,
+        "uuid": 68
+      }
+    },
+    "hgmlBridgeChipHierarchy_t": {
+      "size": 1028,
+      "fields": {
+        "bridgeChipInfo": 4,
+        "bridgeCount": 0
+      }
+    },
+    "hgmlC2cModeInfo_v1_t": {
+      "size": 4,
+      "fields": {
+        "isC2cEnabled": 0
+      }
+    },
+    "hgmlClkMonStatus_t": {
+      "size": 264,
+      "fields": {
+        "bGlobalStatus": 0,
+        "clkMonList": 8,
+        "clkMonListSize": 4
+      }
+    },
+    "hgmlComputeInstanceInfo_t": {
+      "size": 32,
+      "fields": {
+        "device": 0,
+        "gpuInstance": 8,
+        "id": 16,
+        "placement": 24,
+        "profileId": 20
+      }
+    },
+    "hgmlComputeInstancePlacement_t": {
+      "size": 8,
+      "fields": {
+        "size": 4,
+        "start": 0
+      }
+    },
+    "hgmlComputeInstanceProfileInfo_t": {
+      "size": 36,
+      "fields": {
+        "id": 0,
+        "instanceCount": 8,
+        "multiprocessorCount": 12,
+        "sharedCopyEngineCount": 16,
+        "sharedDecoderCount": 20,
+        "sharedEncoderCount": 24,
+        "sharedJpegCount": 28,
+        "sharedOfaCount": 32,
+        "sliceCount": 4
+      }
+    },
+    "hgmlComputeInstanceProfileInfo_v2_t": {
+      "size": 136,
+      "fields": {
+        "id": 4,
+        "instanceCount": 12,
+        "multiprocessorCount": 16,
+        "name": 40,
+        "sharedCopyEngineCount": 20,
+        "sharedDecoderCount": 24,
+        "sharedEncoderCount": 28,
+        "sharedJpegCount": 32,
+        "sharedOfaCount": 36,
+        "sliceCount": 8,
+        "version": 0
+      }
+    },
+    "hgmlConfComputeGpuAttestationReport_t": {
+      "size": 12332,
+      "fields": {
+        "attestationReport": 44,
+        "attestationReportSize": 4,
+        "cecAttestationReport": 8236,
+        "cecAttestationReportSize": 8,
+        "isCecAttestationReportPresent": 0,
+        "nonce": 12
+      }
+    },
+    "hgmlConfComputeGpuCertificate_t": {
+      "size": 9224,
+      "fields": {
+        "attestationCertChain": 4104,
+        "attestationCertChainSize": 4,
+        "certChain": 8,
+        "certChainSize": 0
+      }
+    },
+    "hgmlConfComputeMemSizeInfo_t": {
+      "size": 16,
+      "fields": {
+        "protectedMemSizeKib": 0,
+        "unprotectedMemSizeKib": 8
+      }
+    },
+    "hgmlConfComputeSystemCaps_t": {
+      "size": 8,
+      "fields": {
+        "cpuCaps": 0,
+        "gpusCaps": 4
+      }
+    },
+    "hgmlConfComputeSystemState_t": {
+      "size": 12,
+      "fields": {
+        "ccFeature": 4,
+        "devToolsMode": 8,
+        "environment": 0
+      }
+    },
+    "hgmlDeviceAttributes_t": {
+      "size": 40,
+      "fields": {
+        "computeInstanceSliceCount": 28,
+        "gpuInstanceSliceCount": 24,
+        "memorySizeMB": 32,
+        "multiprocessorCount": 0,
+        "sharedCopyEngineCount": 4,
+        "sharedDecoderCount": 8,
+        "sharedEncoderCount": 12,
+        "sharedJpegCount": 16,
+        "sharedOfaCount": 20
+      }
+    },
+    "hgmlEccErrorCounts_t": {
+      "size": 32,
+      "fields": {
+        "deviceMemory": 16,
+        "l1Cache": 0,
+        "l2Cache": 8,
+        "registerFile": 24
+      }
+    },
+    "hgmlEncoderSessionInfo_t": {
+      "size": 32,
+      "fields": {
+        "averageFps": 24,
+        "averageLatency": 28,
+        "codecType": 12,
+        "hResolution": 16,
+        "pid": 4,
+        "sessionId": 0,
+        "vResolution": 20,
+        "vgpuInstance": 8
+      }
+    },
+    "hgmlEventData_t": {
+      "size": 32,
+      "fields": {
+        "computeInstanceId": 28,
+        "device": 0,
+        "eventData": 16,
+        "eventType": 8,
+        "gpuInstanceId": 24
+      }
+    },
+    "hgmlExcludedDeviceInfo_t": {
+      "size": 148,
+      "fields": {
+        "pciInfo": 0,
+        "uuid": 68
+      }
+    },
+    "hgmlFBCSessionInfo_t": {
+      "size": 48,
+      "fields": {
+        "averageFPS": 40,
+        "averageLatency": 44,
+        "displayOrdinal": 12,
+        "hMaxResolution": 24,
+        "hResolution": 32,
+        "pid": 4,
+        "sessionFlags": 20,
+        "sessionId": 0,
+        "sessionType": 16,
+        "vMaxResolution": 28,
+        "vResolution": 36,
+        "vgpuInstance": 8
+      }
+    },
+    "hgmlFBCStats_t": {
+      "size": 12,
+      "fields": {
+        "averageFPS": 4,
+        "averageLatency": 8,
+        "sessionsCount": 0
+      }
+    },
+    "hgmlFieldValue_t": {
+      "size": 40,
+      "fields": {
+        "fieldId": 0,
+        "hgmlReturn": 28,
+        "latencyUsec": 16,
+        "scopeId": 4,
+        "timestamp": 8,
+        "value": 32,
+        "valueType": 24
+      }
+    },
+    "hgmlGpmMetricsGet_t": {
+      "size": 10024,
+      "fields": {
+        "metrics": 24,
+        "numMetrics": 4,
+        "sample1": 8,
+        "sample2": 16,
+        "version": 0
+      }
+    },
+    "hgmlGpmSupport_t": {
+      "size": 8,
+      "fields": {
+        "isSupportedDevice": 4,
+        "version": 0
+      }
+    },
+    "hgmlGpuDynamicPstatesInfo_t": {
+      "size": 132,
+      "fields": {
+        "flags": 0,
+        "utilization": 4
+      }
+    },
+    "hgmlGpuFabricInfo_t": {
+      "size": 28,
+      "fields": {
+        "cliqueId": 20,
+        "clusterUuid": 0,
+        "state": 24,
+        "status": 16
+      }
+    },
+    "hgmlGpuInstanceInfo_t": {
+      "size": 24,
+      "fields": {
+        "device": 0,
+        "id": 8,
+        "placement": 16,
+        "profileId": 12
+      }
+    },
+    "hgmlGpuInstancePlacement_t": {
+      "size": 8,
+      "fields": {
+        "size": 4,
+        "start": 0
+      }
+    },
+    "hgmlGpuInstanceProfileInfo_t": {
+      "size": 48,
+      "fields": {
+        "copyEngineCount": 20,
+        "decoderCount": 24,
+        "encoderCount": 28,
+        "id": 0,
+        "instanceCount": 12,
+        "isP2pSupported": 4,
+        "jpegCount": 32,
+        "memorySizeMB": 40,
+        "multiprocessorCount": 16,
+        "ofaCount": 36,
+        "sliceCount": 8
+      }
+    },
+    "hgmlGpuInstanceProfileInfo_v2_t": {
+      "size": 152,
+      "fields": {
+        "copyEngineCount": 24,
+        "decoderCount": 28,
+        "encoderCount": 32,
+        "id": 4,
+        "instanceCount": 16,
+        "isP2pSupported": 8,
+        "jpegCount": 36,
+        "memorySizeMB": 48,
+        "multiprocessorCount": 20,
+        "name": 56,
+        "ofaCount": 40,
+        "sliceCount": 12,
+        "version": 0
+      }
+    },
+    "hgmlGpuThermalSettings_t": {
+      "size": 64,
+      "fields": {
+        "count": 0,
+        "sensor": 4
+      }
+    },
+    "hgmlHwbcEntry_t": {
+      "size": 36,
+      "fields": {
+        "firmwareVersion": 4,
+        "hwbcId": 0
+      }
+    },
+    "hgmlIcnLinkPowerThres_t": {
+      "size": 4,
+      "fields": {
+        "lowPwrThreshold": 0
+      }
+    },
+    "hgmlIcnLinkUtilizationControl_t": {
+      "size": 8,
+      "fields": {
+        "pktfilter": 4,
+        "units": 0
+      }
+    },
+    "hgmlLedState_t": {
+      "size": 260,
+      "fields": {
+        "cause": 0,
+        "color": 256
+      }
+    },
+    "hgmlMemory_t": {
+      "size": 24,
+      "fields": {
+        "free": 8,
+        "total": 0,
+        "used": 16
+      }
+    },
+    "hgmlMemory_v2_t": {
+      "size": 40,
+      "fields": {
+        "free": 24,
+        "reserved": 16,
+        "total": 8,
+        "used": 32,
+        "version": 0
+      }
+    },
+    "hgmlPSUInfo_t": {
+      "size": 268,
+      "fields": {
+        "current": 256,
+        "power": 264,
+        "state": 0,
+        "voltage": 260
+      }
+    },
+    "hgmlPciInfo_t": {
+      "size": 68,
+      "fields": {
+        "bus": 20,
+        "busId": 36,
+        "busIdLegacy": 0,
+        "device": 24,
+        "domain": 16,
+        "globalPpuId": 64,
+        "pciDeviceId": 28,
+        "pciSubSystemId": 32,
+        "snicProtoType": 64
+      }
+    },
+    "hgmlPowerValue_v2_t": {
+      "size": 12,
+      "fields": {
+        "powerScope": 4,
+        "powerValueMw": 8,
+        "version": 0
+      }
+    },
+    "hgmlProcessDetailList_t": {
+      "size": 24,
+      "fields": {
+        "mode": 4,
+        "numProcArrayEntries": 8,
+        "procArray": 16,
+        "version": 0
+      }
+    },
+    "hgmlProcessInfo_t": {
+      "size": 24,
+      "fields": {
+        "computeInstanceId": 20,
+        "gpuInstanceId": 16,
+        "pid": 0,
+        "usedGpuMemory": 8
+      }
+    },
+    "hgmlProcessInfo_v1_t": {
+      "size": 16,
+      "fields": {
+        "pid": 0,
+        "usedGpuMemory": 8
+      }
+    },
+    "hgmlProcessInfo_v2_t": {
+      "size": 24,
+      "fields": {
+        "computeInstanceId": 20,
+        "gpuInstanceId": 16,
+        "pid": 0,
+        "usedGpuMemory": 8
+      }
+    },
+    "hgmlProcessUtilizationSample_t": {
+      "size": 32,
+      "fields": {
+        "decUtil": 28,
+        "encUtil": 24,
+        "memUtil": 20,
+        "pid": 0,
+        "smUtil": 16,
+        "timeStamp": 8
+      }
+    },
+    "hgmlRowRemapperHistogramValues_t": {
+      "size": 20,
+      "fields": {
+        "high": 4,
+        "low": 12,
+        "max": 0,
+        "none": 16,
+        "partial": 8
+      }
+    },
+    "hgmlSample_t": {
+      "size": 16,
+      "fields": {
+        "sampleValue": 8,
+        "timeStamp": 0
+      }
+    },
+    "hgmlUnitFanSpeeds_t": {
+      "size": 196,
+      "fields": {
+        "count": 192,
+        "fans": 0
+      }
+    },
+    "hgmlUnitInfo_t": {
+      "size": 384,
+      "fields": {
+        "firmwareVersion": 288,
+        "id": 96,
+        "name": 0,
+        "serial": 192
+      }
+    },
+    "hgmlUtilization_t": {
+      "size": 8,
+      "fields": {
+        "gpu": 0,
+        "memory": 4
+      }
+    },
+    "hgmlValue_t": {
+      "size": 8,
+      "fields": {
+        "dVal": 0,
+        "siVal": 0,
+        "sllVal": 0,
+        "uiVal": 0,
+        "ulVal": 0,
+        "ullVal": 0,
+        "usVal": 0
+      }
+    },
+    "hgmlVgpuInstanceUtilizationSample_t": {
+      "size": 48,
+      "fields": {
+        "decUtil": 40,
+        "encUtil": 32,
+        "memUtil": 24,
+        "smUtil": 16,
+        "timeStamp": 8,
+        "vgpuInstance": 0
+      }
+    },
+    "hgmlVgpuLicenseInfo_t": {
+      "size": 24,
+      "fields": {
+        "currentState": 20,
+        "isLicensed": 0,
+        "licenseExpiry": 4
+      }
+    },
+    "hgmlVgpuMetadata_t": {
+      "size": 212,
+      "fields": {
+        "guestDriverVersion": 12,
+        "guestInfoState": 8,
+        "guestVgpuVersion": 200,
+        "hostDriverVersion": 92,
+        "opaqueData": 208,
+        "opaqueDataSize": 204,
+        "reserved": 172,
+        "revision": 4,
+        "version": 0,
+        "vgpuVirtualizationCaps": 196
+      }
+    },
+    "hgmlVgpuPgpuCompatibility_t": {
+      "size": 8,
+      "fields": {
+        "compatibilityLimitCode": 4,
+        "vgpuVmCompatibility": 0
+      }
+    },
+    "hgmlVgpuPgpuMetadata_t": {
+      "size": 128,
+      "fields": {
+        "hostDriverVersion": 8,
+        "hostSupportedVgpuRange": 112,
+        "opaqueData": 124,
+        "opaqueDataSize": 120,
+        "pgpuVirtualizationCaps": 88,
+        "reserved": 92,
+        "revision": 4,
+        "version": 0
+      }
+    },
+    "hgmlVgpuProcessUtilizationSample_t": {
+      "size": 96,
+      "fields": {
+        "decUtil": 92,
+        "encUtil": 88,
+        "memUtil": 84,
+        "pid": 4,
+        "processName": 8,
+        "smUtil": 80,
+        "timeStamp": 72,
+        "vgpuInstance": 0
+      }
+    },
+    "hgmlVgpuSchedulerCapabilities_t": {
+      "size": 40,
+      "fields": {
+        "isArrModeSupported": 20,
+        "maxAvgFactorForARR": 32,
+        "maxFrequencyForARR": 24,
+        "maxTimeslice": 12,
+        "minAvgFactorForARR": 36,
+        "minFrequencyForARR": 28,
+        "minTimeslice": 16,
+        "supportedSchedulers": 0
+      }
+    },
+    "hgmlVgpuSchedulerGetState_t": {
+      "size": 16,
+      "fields": {
+        "arrMode": 4,
+        "schedulerParams": 8,
+        "schedulerPolicy": 0
+      }
+    },
+    "hgmlVgpuSchedulerLog_t": {
+      "size": 9624,
+      "fields": {
+        "arrMode": 8,
+        "engineId": 0,
+        "entriesCount": 20,
+        "logEntries": 24,
+        "schedulerParams": 12,
+        "schedulerPolicy": 4
+      }
+    },
+    "hgmlVgpuSchedulerParams_t": {
+      "size": 8,
+      "fields": {
+        "vgpuSchedData": 0,
+        "vgpuSchedData.timeslice": 0,
+        "vgpuSchedDataWithARR": 0,
+        "vgpuSchedDataWithARR.avgFactor": 0,
+        "vgpuSchedDataWithARR.timeslice": 4
+      }
+    },
+    "hgmlVgpuSchedulerSetParams_t": {
+      "size": 8,
+      "fields": {
+        "vgpuSchedData": 0,
+        "vgpuSchedData.timeslice": 0,
+        "vgpuSchedDataWithARR": 0,
+        "vgpuSchedDataWithARR.avgFactor": 0,
+        "vgpuSchedDataWithARR.frequency": 4
+      }
+    },
+    "hgmlVgpuSchedulerSetState_t": {
+      "size": 16,
+      "fields": {
+        "enableARRMode": 4,
+        "schedulerParams": 8,
+        "schedulerPolicy": 0
+      }
+    },
+    "hgmlVgpuVersion_t": {
+      "size": 8,
+      "fields": {
+        "maxVersion": 4,
+        "minVersion": 0
+      }
+    },
+    "hgmlViolationTime_t": {
+      "size": 16,
+      "fields": {
+        "referenceTime": 0,
+        "violationTime": 8
+      }
+    }
+  },
+  "constants": {
+    "HGML_ADAPTIVE_CLOCKING_INFO_STATUS_DISABLED": 0,
+    "HGML_ADAPTIVE_CLOCKING_INFO_STATUS_ENABLED": 1,
+    "HGML_AFFINITY_SCOPE_NODE": 0,
+    "HGML_AFFINITY_SCOPE_SOCKET": 1,
+    "HGML_API_VERSION": 13,
+    "HGML_BUS_TYPE_AGP": 4,
+    "HGML_BUS_TYPE_FPCI": 3,
+    "HGML_BUS_TYPE_PCI": 1,
+    "HGML_BUS_TYPE_PCIE": 2,
+    "HGML_BUS_TYPE_UNKNOWN": 0,
+    "HGML_CC_ACCEPTING_CLIENT_REQUESTS_FALSE": 0,
+    "HGML_CC_ACCEPTING_CLIENT_REQUESTS_TRUE": 1,
+    "HGML_CC_CEC_ATTESTATION_REPORT_NOT_PRESENT": 0,
+    "HGML_CC_CEC_ATTESTATION_REPORT_PRESENT": 1,
+    "HGML_CC_GPU_ATTESTATION_REPORT_SIZE": 8192,
+    "HGML_CC_GPU_CEC_ATTESTATION_REPORT_SIZE": 4096,
+    "HGML_CC_GPU_CEC_NONCE_SIZE": 32,
+    "HGML_CC_SYSTEM_CPU_CAPS_AMD_SEV": 1,
+    "HGML_CC_SYSTEM_CPU_CAPS_INTEL_TDX": 2,
+    "HGML_CC_SYSTEM_CPU_CAPS_NONE": 0,
+    "HGML_CC_SYSTEM_DEVTOOLS_MODE_OFF": 0,
+    "HGML_CC_SYSTEM_DEVTOOLS_MODE_ON": 1,
+    "HGML_CC_SYSTEM_ENVIRONMENT_PROD": 2,
+    "HGML_CC_SYSTEM_ENVIRONMENT_SIM": 1,
+    "HGML_CC_SYSTEM_ENVIRONMENT_UNAVAILABLE": 0,
+    "HGML_CC_SYSTEM_FEATURE_DISABLED": 0,
+    "HGML_CC_SYSTEM_FEATURE_ENABLED": 1,
+    "HGML_CC_SYSTEM_GPUS_CC_CAPABLE": 1,
+    "HGML_CC_SYSTEM_GPUS_CC_NOT_CAPABLE": 0,
+    "HGML_COMPUTE_INSTANCE_ENGINE_PROFILE_COUNT": 1,
+    "HGML_COMPUTE_INSTANCE_ENGINE_PROFILE_SHARED": 0,
+    "HGML_COMPUTE_INSTANCE_PROFILE_10_CE": 20,
+    "HGML_COMPUTE_INSTANCE_PROFILE_11_CE": 21,
+    "HGML_COMPUTE_INSTANCE_PROFILE_12_CE": 22,
+    "HGML_COMPUTE_INSTANCE_PROFILE_13_CE": 23,
+    "HGML_COMPUTE_INSTANCE_PROFILE_14_CE": 24,
+    "HGML_COMPUTE_INSTANCE_PROFILE_15_CE": 25,
+    "HGML_COMPUTE_INSTANCE_PROFILE_16_CE": 26,
+    "HGML_COMPUTE_INSTANCE_PROFILE_1_CE": 11,
+    "HGML_COMPUTE_INSTANCE_PROFILE_1_CU": 8,
+    "HGML_COMPUTE_INSTANCE_PROFILE_1_SLICE": 0,
+    "HGML_COMPUTE_INSTANCE_PROFILE_1_SLICE_REV1": 7,
+    "HGML_COMPUTE_INSTANCE_PROFILE_2_CE": 12,
+    "HGML_COMPUTE_INSTANCE_PROFILE_2_CU": 9,
+    "HGML_COMPUTE_INSTANCE_PROFILE_2_SLICE": 1,
+    "HGML_COMPUTE_INSTANCE_PROFILE_3_CE": 13,
+    "HGML_COMPUTE_INSTANCE_PROFILE_3_CU": 10,
+    "HGML_COMPUTE_INSTANCE_PROFILE_3_SLICE": 2,
+    "HGML_COMPUTE_INSTANCE_PROFILE_4_CE": 14,
+    "HGML_COMPUTE_INSTANCE_PROFILE_4_SLICE": 3,
+    "HGML_COMPUTE_INSTANCE_PROFILE_5_CE": 15,
+    "HGML_COMPUTE_INSTANCE_PROFILE_6_CE": 16,
+    "HGML_COMPUTE_INSTANCE_PROFILE_6_SLICE": 6,
+    "HGML_COMPUTE_INSTANCE_PROFILE_7_CE": 17,
+    "HGML_COMPUTE_INSTANCE_PROFILE_7_SLICE": 4,
+    "HGML_COMPUTE_INSTANCE_PROFILE_8_CE": 18,
+    "HGML_COMPUTE_INSTANCE_PROFILE_8_SLICE": 5,
+    "HGML_COMPUTE_INSTANCE_PROFILE_9_CE": 19,
+    "HGML_COMPUTE_INSTANCE_PROFILE_COUNT": 27,
+    "HGML_DEVICE_ARCH_ZHENWU": 7,
+    "HGML_DEVICE_ARCH_UNKNOWN": 4294967295,
+    "HGML_DEVICE_INFOROM_VERSION_BUFFER_SIZE": 16,
+    "HGML_DEVICE_MIG_DISABLE": 0,
+    "HGML_DEVICE_MIG_ENABLE": 1,
+    "HGML_DEVICE_NAME_BUFFER_SIZE": 64,
+    "HGML_DEVICE_NAME_V2_BUFFER_SIZE": 96,
+    "HGML_DEVICE_PART_NUMBER_BUFFER_SIZE": 80,
+    "HGML_DEVICE_PCI_BUS_ID_BUFFER_SIZE": 28,
+    "HGML_DEVICE_PCI_BUS_ID_BUFFER_V2_SIZE": 16,
+    "HGML_DEVICE_SERIAL_BUFFER_SIZE": 30,
+    "HGML_DEVICE_UUID_BUFFER_SIZE": 80,
+    "HGML_DEVICE_UUID_V2_BUFFER_SIZE": 96,
+    "HGML_DEVICE_VBIOS_VERSION_BUFFER_SIZE": 32,
+    "HGML_DOUBLE_BIT_ECC": 1,
+    "HGML_DRIVER_LINUX": 255,
+    "HGML_FAN_POLICY_MANUAL": 1,
+    "HGML_FAN_POLICY_TEMPERATURE_CONTINOUS_SW": 0,
+    "HGML_FI_DEV_AUTO_RESET_STATUS": 511,
+    "HGML_FI_DEV_BASE_CLOCK": 515,
+    "HGML_FI_DEV_C2C_LINK_COUNT": 170,
+    "HGML_FI_DEV_C2C_LINK_GET_MAX_BW": 172,
+    "HGML_FI_DEV_C2C_LINK_GET_STATUS": 171,
+    "HGML_FI_DEV_CORE_UTILIZATION": 510,
+    "HGML_FI_DEV_ECC_CURRENT": 1,
+    "HGML_FI_DEV_ECC_DBE_AGG_CBU": 28,
+    "HGML_FI_DEV_ECC_DBE_AGG_DEV": 23,
+    "HGML_FI_DEV_ECC_DBE_AGG_L1": 19,
+    "HGML_FI_DEV_ECC_DBE_AGG_L2": 21,
+    "HGML_FI_DEV_ECC_DBE_AGG_REG": 25,
+    "HGML_FI_DEV_ECC_DBE_AGG_TEX": 27,
+    "HGML_FI_DEV_ECC_DBE_AGG_TOTAL": 6,
+    "HGML_FI_DEV_ECC_DBE_VOL_CBU": 17,
+    "HGML_FI_DEV_ECC_DBE_VOL_DEV": 12,
+    "HGML_FI_DEV_ECC_DBE_VOL_L1": 8,
+    "HGML_FI_DEV_ECC_DBE_VOL_L2": 10,
+    "HGML_FI_DEV_ECC_DBE_VOL_REG": 14,
+    "HGML_FI_DEV_ECC_DBE_VOL_TEX": 16,
+    "HGML_FI_DEV_ECC_DBE_VOL_TOTAL": 4,
+    "HGML_FI_DEV_ECC_PENDING": 2,
+    "HGML_FI_DEV_ECC_SBE_AGG_DEV": 22,
+    "HGML_FI_DEV_ECC_SBE_AGG_L1": 18,
+    "HGML_FI_DEV_ECC_SBE_AGG_L2": 20,
+    "HGML_FI_DEV_ECC_SBE_AGG_REG": 24,
+    "HGML_FI_DEV_ECC_SBE_AGG_TEX": 26,
+    "HGML_FI_DEV_ECC_SBE_AGG_TOTAL": 5,
+    "HGML_FI_DEV_ECC_SBE_VOL_DEV": 11,
+    "HGML_FI_DEV_ECC_SBE_VOL_L1": 7,
+    "HGML_FI_DEV_ECC_SBE_VOL_L2": 9,
+    "HGML_FI_DEV_ECC_SBE_VOL_REG": 13,
+    "HGML_FI_DEV_ECC_SBE_VOL_TEX": 15,
+    "HGML_FI_DEV_ECC_SBE_VOL_TOTAL": 3,
+    "HGML_FI_DEV_ENERGY": 191,
+    "HGML_FI_DEV_GPM_ENABLED": 521,
+    "HGML_FI_DEV_HBM_VENDOR": 514,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C0_L0": 60,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C0_L1": 61,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C0_L10": 124,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C0_L11": 125,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C0_L2": 62,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C0_L3": 63,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C0_L4": 64,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C0_L5": 65,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C0_L6": 120,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C0_L7": 121,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C0_L8": 122,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C0_L9": 123,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C0_TOTAL": 66,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C1_L0": 67,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C1_L1": 68,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C1_L10": 130,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C1_L11": 131,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C1_L2": 69,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C1_L3": 70,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C1_L4": 71,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C1_L5": 72,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C1_L6": 126,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C1_L7": 127,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C1_L8": 128,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C1_L9": 129,
+    "HGML_FI_DEV_ICNLINK_BANDWIDTH_C1_TOTAL": 73,
+    "HGML_FI_DEV_ICNLINK_CABLE_STATUS": 500,
+    "HGML_FI_DEV_ICNLINK_CRC_DATA_ERROR_COUNT_L0": 39,
+    "HGML_FI_DEV_ICNLINK_CRC_DATA_ERROR_COUNT_L1": 40,
+    "HGML_FI_DEV_ICNLINK_CRC_DATA_ERROR_COUNT_L10": 106,
+    "HGML_FI_DEV_ICNLINK_CRC_DATA_ERROR_COUNT_L11": 107,
+    "HGML_FI_DEV_ICNLINK_CRC_DATA_ERROR_COUNT_L2": 41,
+    "HGML_FI_DEV_ICNLINK_CRC_DATA_ERROR_COUNT_L3": 42,
+    "HGML_FI_DEV_ICNLINK_CRC_DATA_ERROR_COUNT_L4": 43,
+    "HGML_FI_DEV_ICNLINK_CRC_DATA_ERROR_COUNT_L5": 44,
+    "HGML_FI_DEV_ICNLINK_CRC_DATA_ERROR_COUNT_L6": 102,
+    "HGML_FI_DEV_ICNLINK_CRC_DATA_ERROR_COUNT_L7": 103,
+    "HGML_FI_DEV_ICNLINK_CRC_DATA_ERROR_COUNT_L8": 104,
+    "HGML_FI_DEV_ICNLINK_CRC_DATA_ERROR_COUNT_L9": 105,
+    "HGML_FI_DEV_ICNLINK_CRC_DATA_ERROR_COUNT_TOTAL": 45,
+    "HGML_FI_DEV_ICNLINK_CRC_FLIT_ERROR_COUNT_L0": 32,
+    "HGML_FI_DEV_ICNLINK_CRC_FLIT_ERROR_COUNT_L1": 33,
+    "HGML_FI_DEV_ICNLINK_CRC_FLIT_ERROR_COUNT_L10": 100,
+    "HGML_FI_DEV_ICNLINK_CRC_FLIT_ERROR_COUNT_L11": 101,
+    "HGML_FI_DEV_ICNLINK_CRC_FLIT_ERROR_COUNT_L2": 34,
+    "HGML_FI_DEV_ICNLINK_CRC_FLIT_ERROR_COUNT_L3": 35,
+    "HGML_FI_DEV_ICNLINK_CRC_FLIT_ERROR_COUNT_L4": 36,
+    "HGML_FI_DEV_ICNLINK_CRC_FLIT_ERROR_COUNT_L5": 37,
+    "HGML_FI_DEV_ICNLINK_CRC_FLIT_ERROR_COUNT_L6": 96,
+    "HGML_FI_DEV_ICNLINK_CRC_FLIT_ERROR_COUNT_L7": 97,
+    "HGML_FI_DEV_ICNLINK_CRC_FLIT_ERROR_COUNT_L8": 98,
+    "HGML_FI_DEV_ICNLINK_CRC_FLIT_ERROR_COUNT_L9": 99,
+    "HGML_FI_DEV_ICNLINK_CRC_FLIT_ERROR_COUNT_TOTAL": 38,
+    "HGML_FI_DEV_ICNLINK_ECC_DATA_ERROR_COUNT_L0": 148,
+    "HGML_FI_DEV_ICNLINK_ECC_DATA_ERROR_COUNT_L1": 149,
+    "HGML_FI_DEV_ICNLINK_ECC_DATA_ERROR_COUNT_L10": 158,
+    "HGML_FI_DEV_ICNLINK_ECC_DATA_ERROR_COUNT_L11": 159,
+    "HGML_FI_DEV_ICNLINK_ECC_DATA_ERROR_COUNT_L2": 150,
+    "HGML_FI_DEV_ICNLINK_ECC_DATA_ERROR_COUNT_L3": 151,
+    "HGML_FI_DEV_ICNLINK_ECC_DATA_ERROR_COUNT_L4": 152,
+    "HGML_FI_DEV_ICNLINK_ECC_DATA_ERROR_COUNT_L5": 153,
+    "HGML_FI_DEV_ICNLINK_ECC_DATA_ERROR_COUNT_L6": 154,
+    "HGML_FI_DEV_ICNLINK_ECC_DATA_ERROR_COUNT_L7": 155,
+    "HGML_FI_DEV_ICNLINK_ECC_DATA_ERROR_COUNT_L8": 156,
+    "HGML_FI_DEV_ICNLINK_ECC_DATA_ERROR_COUNT_L9": 157,
+    "HGML_FI_DEV_ICNLINK_ECC_DATA_ERROR_COUNT_TOTAL": 160,
+    "HGML_FI_DEV_ICNLINK_ERROR_DL_CRC": 163,
+    "HGML_FI_DEV_ICNLINK_ERROR_DL_RECOVERY": 162,
+    "HGML_FI_DEV_ICNLINK_ERROR_DL_REPLAY": 161,
+    "HGML_FI_DEV_ICNLINK_FECC_ERROR_COUNT": 504,
+    "HGML_FI_DEV_ICNLINK_FECU_ERROR_COUNT": 505,
+    "HGML_FI_DEV_ICNLINK_GET_POWER_STATE": 167,
+    "HGML_FI_DEV_ICNLINK_GET_POWER_THRESHOLD": 168,
+    "HGML_FI_DEV_ICNLINK_GET_SPEED": 164,
+    "HGML_FI_DEV_ICNLINK_GET_STATE": 165,
+    "HGML_FI_DEV_ICNLINK_GET_VERSION": 166,
+    "HGML_FI_DEV_ICNLINK_LANE_WIDTH": 501,
+    "HGML_FI_DEV_ICNLINK_LINKDOWN_COUNT": 503,
+    "HGML_FI_DEV_ICNLINK_LINKUP_COUNT": 502,
+    "HGML_FI_DEV_ICNLINK_LINK_COUNT": 91,
+    "HGML_FI_DEV_ICNLINK_PACKET_ERROR_RX": 507,
+    "HGML_FI_DEV_ICNLINK_PACKET_ERROR_TX": 506,
+    "HGML_FI_DEV_ICNLINK_PACKET_TOTAL_RX": 509,
+    "HGML_FI_DEV_ICNLINK_PACKET_TOTAL_TX": 508,
+    "HGML_FI_DEV_ICNLINK_PHYSICAL_PORT": 512,
+    "HGML_FI_DEV_ICNLINK_RECOVERY_ERROR_COUNT_L0": 53,
+    "HGML_FI_DEV_ICNLINK_RECOVERY_ERROR_COUNT_L1": 54,
+    "HGML_FI_DEV_ICNLINK_RECOVERY_ERROR_COUNT_L10": 118,
+    "HGML_FI_DEV_ICNLINK_RECOVERY_ERROR_COUNT_L11": 119,
+    "HGML_FI_DEV_ICNLINK_RECOVERY_ERROR_COUNT_L2": 55,
+    "HGML_FI_DEV_ICNLINK_RECOVERY_ERROR_COUNT_L3": 56,
+    "HGML_FI_DEV_ICNLINK_RECOVERY_ERROR_COUNT_L4": 57,
+    "HGML_FI_DEV_ICNLINK_RECOVERY_ERROR_COUNT_L5": 58,
+    "HGML_FI_DEV_ICNLINK_RECOVERY_ERROR_COUNT_L6": 114,
+    "HGML_FI_DEV_ICNLINK_RECOVERY_ERROR_COUNT_L7": 115,
+    "HGML_FI_DEV_ICNLINK_RECOVERY_ERROR_COUNT_L8": 116,
+    "HGML_FI_DEV_ICNLINK_RECOVERY_ERROR_COUNT_L9": 117,
+    "HGML_FI_DEV_ICNLINK_RECOVERY_ERROR_COUNT_TOTAL": 59,
+    "HGML_FI_DEV_ICNLINK_REMOTE_ICNLINK_ID": 146,
+    "HGML_FI_DEV_ICNLINK_REPLAY_ERROR_COUNT_L0": 46,
+    "HGML_FI_DEV_ICNLINK_REPLAY_ERROR_COUNT_L1": 47,
+    "HGML_FI_DEV_ICNLINK_REPLAY_ERROR_COUNT_L10": 112,
+    "HGML_FI_DEV_ICNLINK_REPLAY_ERROR_COUNT_L11": 113,
+    "HGML_FI_DEV_ICNLINK_REPLAY_ERROR_COUNT_L2": 48,
+    "HGML_FI_DEV_ICNLINK_REPLAY_ERROR_COUNT_L3": 49,
+    "HGML_FI_DEV_ICNLINK_REPLAY_ERROR_COUNT_L4": 50,
+    "HGML_FI_DEV_ICNLINK_REPLAY_ERROR_COUNT_L5": 51,
+    "HGML_FI_DEV_ICNLINK_REPLAY_ERROR_COUNT_L6": 108,
+    "HGML_FI_DEV_ICNLINK_REPLAY_ERROR_COUNT_L7": 109,
+    "HGML_FI_DEV_ICNLINK_REPLAY_ERROR_COUNT_L8": 110,
+    "HGML_FI_DEV_ICNLINK_REPLAY_ERROR_COUNT_L9": 111,
+    "HGML_FI_DEV_ICNLINK_REPLAY_ERROR_COUNT_TOTAL": 52,
+    "HGML_FI_DEV_ICNLINK_SPEED_MBPS_COMMON": 90,
+    "HGML_FI_DEV_ICNLINK_SPEED_MBPS_L0": 84,
+    "HGML_FI_DEV_ICNLINK_SPEED_MBPS_L1": 85,
+    "HGML_FI_DEV_ICNLINK_SPEED_MBPS_L10": 136,
+    "HGML_FI_DEV_ICNLINK_SPEED_MBPS_L11": 137,
+    "HGML_FI_DEV_ICNLINK_SPEED_MBPS_L2": 86,
+    "HGML_FI_DEV_ICNLINK_SPEED_MBPS_L3": 87,
+    "HGML_FI_DEV_ICNLINK_SPEED_MBPS_L4": 88,
+    "HGML_FI_DEV_ICNLINK_SPEED_MBPS_L5": 89,
+    "HGML_FI_DEV_ICNLINK_SPEED_MBPS_L6": 132,
+    "HGML_FI_DEV_ICNLINK_SPEED_MBPS_L7": 133,
+    "HGML_FI_DEV_ICNLINK_SPEED_MBPS_L8": 134,
+    "HGML_FI_DEV_ICNLINK_SPEED_MBPS_L9": 135,
+    "HGML_FI_DEV_ICNLINK_THROUGHPUT_DATA_RX": 139,
+    "HGML_FI_DEV_ICNLINK_THROUGHPUT_DATA_TX": 138,
+    "HGML_FI_DEV_ICNLINK_THROUGHPUT_RAW_RX": 141,
+    "HGML_FI_DEV_ICNLINK_THROUGHPUT_RAW_TX": 140,
+    "HGML_FI_DEV_ICNSWITCH_CONNECTED_LINK_COUNT": 147,
+    "HGML_FI_DEV_IS_RESETLESS_MIG_SUPPORTED": 184,
+    "HGML_FI_DEV_MEMORY_TEMP": 82,
+    "HGML_FI_DEV_MPS_MODE_STATUS": 523,
+    "HGML_FI_DEV_OVERCLOCKING_MODE": 513,
+    "HGML_FI_DEV_PCIE_COUNT_BAD_DLLP": 178,
+    "HGML_FI_DEV_PCIE_COUNT_BAD_TLP": 176,
+    "HGML_FI_DEV_PCIE_COUNT_CORRECTABLE_ERRORS": 173,
+    "HGML_FI_DEV_PCIE_COUNT_FATAL_ERROR": 180,
+    "HGML_FI_DEV_PCIE_COUNT_LANE_ERROR": 183,
+    "HGML_FI_DEV_PCIE_COUNT_LCRC_ERROR": 182,
+    "HGML_FI_DEV_PCIE_COUNT_NAKS_RECEIVED": 174,
+    "HGML_FI_DEV_PCIE_COUNT_NAKS_SENT": 177,
+    "HGML_FI_DEV_PCIE_COUNT_NON_FATAL_ERROR": 179,
+    "HGML_FI_DEV_PCIE_COUNT_RECEIVER_ERROR": 175,
+    "HGML_FI_DEV_PCIE_COUNT_UNSUPPORTED_REQ": 181,
+    "HGML_FI_DEV_PCIE_L0_TO_RECOVERY_COUNTER": 169,
+    "HGML_FI_DEV_PCIE_REPLAY_COUNTER": 94,
+    "HGML_FI_DEV_PCIE_REPLAY_ROLLOVER_COUNTER": 95,
+    "HGML_FI_DEV_PCM_ENABLED": 520,
+    "HGML_FI_DEV_PERF_POLICY_BOARD_LIMIT": 77,
+    "HGML_FI_DEV_PERF_POLICY_LOW_UTILIZATION": 78,
+    "HGML_FI_DEV_PERF_POLICY_POWER": 74,
+    "HGML_FI_DEV_PERF_POLICY_RELIABILITY": 79,
+    "HGML_FI_DEV_PERF_POLICY_SYNC_BOOST": 76,
+    "HGML_FI_DEV_PERF_POLICY_THERMAL": 75,
+    "HGML_FI_DEV_PERF_POLICY_TOTAL_APP_CLOCKS": 80,
+    "HGML_FI_DEV_PERF_POLICY_TOTAL_BASE_CLOCKS": 81,
+    "HGML_FI_DEV_POWER_AVERAGE": 185,
+    "HGML_FI_DEV_POWER_CURRENT_LIMIT": 190,
+    "HGML_FI_DEV_POWER_DEFAULT_LIMIT": 189,
+    "HGML_FI_DEV_POWER_INSTANT": 186,
+    "HGML_FI_DEV_POWER_MAX_LIMIT": 188,
+    "HGML_FI_DEV_POWER_MIN_LIMIT": 187,
+    "HGML_FI_DEV_POWER_REQUESTED_LIMIT": 192,
+    "HGML_FI_DEV_REAR_ID": 516,
+    "HGML_FI_DEV_REMAPPED_COR": 142,
+    "HGML_FI_DEV_REMAPPED_FAILURE": 145,
+    "HGML_FI_DEV_REMAPPED_PENDING": 144,
+    "HGML_FI_DEV_REMAPPED_UNC": 143,
+    "HGML_FI_DEV_RETIRED_DBE": 30,
+    "HGML_FI_DEV_RETIRED_PENDING": 31,
+    "HGML_FI_DEV_RETIRED_PENDING_DBE": 93,
+    "HGML_FI_DEV_RETIRED_PENDING_SBE": 92,
+    "HGML_FI_DEV_RETIRED_SBE": 29,
+    "HGML_FI_DEV_TEMPERATURE_GPU_MAX_TLIMIT": 196,
+    "HGML_FI_DEV_TEMPERATURE_MEM_MAX_TLIMIT": 195,
+    "HGML_FI_DEV_TEMPERATURE_SHUTDOWN_TLIMIT": 193,
+    "HGML_FI_DEV_TEMPERATURE_SLOWDOWN_TLIMIT": 194,
+    "HGML_FI_DEV_TIDE_MODE_STATUS": 522,
+    "HGML_FI_DEV_TOTAL_ENERGY_CONSUMPTION": 83,
+    "HGML_FI_DEV_XID_COLD_REBOOT": 519,
+    "HGML_FI_DEV_XID_OS_REBOOT": 518,
+    "HGML_FI_DEV_XID_PPU_RESET": 517,
+    "HGML_FI_MAX": 525,
+    "HGML_GPM_METRICS_GET_VERSION": 1,
+    "HGML_GPM_SUPPORT_VERSION": 2,
+    "HGML_GPU_ATTESTATION_CERT_CHAIN_SIZE": 5120,
+    "HGML_GPU_CERT_CHAIN_SIZE": 4096,
+    "HGML_GPU_FABRIC_STATE_COMPLETED": 3,
+    "HGML_GPU_FABRIC_STATE_IN_PROGRESS": 2,
+    "HGML_GPU_FABRIC_STATE_NOT_STARTED": 1,
+    "HGML_GPU_FABRIC_STATE_NOT_SUPPORTED": 0,
+    "HGML_GPU_FABRIC_UUID_LEN": 16,
+    "HGML_GPU_INSTANCE_PROFILE_14_CE": 84,
+    "HGML_GPU_INSTANCE_PROFILE_16_CE": 83,
+    "HGML_GPU_INSTANCE_PROFILE_1_SLICE": 0,
+    "HGML_GPU_INSTANCE_PROFILE_1_SLICE_ALL_ME": 15,
+    "HGML_GPU_INSTANCE_PROFILE_1_SLICE_GFX": 10,
+    "HGML_GPU_INSTANCE_PROFILE_1_SLICE_NO_ME": 13,
+    "HGML_GPU_INSTANCE_PROFILE_1_SLICE_REV1": 7,
+    "HGML_GPU_INSTANCE_PROFILE_1_SLICE_REV2": 9,
+    "HGML_GPU_INSTANCE_PROFILE_2_CE": 80,
+    "HGML_GPU_INSTANCE_PROFILE_2_SLICE": 1,
+    "HGML_GPU_INSTANCE_PROFILE_2_SLICE_ALL_ME": 16,
+    "HGML_GPU_INSTANCE_PROFILE_2_SLICE_GFX": 11,
+    "HGML_GPU_INSTANCE_PROFILE_2_SLICE_NO_ME": 14,
+    "HGML_GPU_INSTANCE_PROFILE_2_SLICE_REV1": 8,
+    "HGML_GPU_INSTANCE_PROFILE_3_SLICE": 2,
+    "HGML_GPU_INSTANCE_PROFILE_4_CE": 81,
+    "HGML_GPU_INSTANCE_PROFILE_4_SLICE": 3,
+    "HGML_GPU_INSTANCE_PROFILE_4_SLICE_GFX": 12,
+    "HGML_GPU_INSTANCE_PROFILE_6_SLICE": 6,
+    "HGML_GPU_INSTANCE_PROFILE_7_SLICE": 4,
+    "HGML_GPU_INSTANCE_PROFILE_8_CE": 82,
+    "HGML_GPU_INSTANCE_PROFILE_8_SLICE": 5,
+    "HGML_GPU_INSTANCE_PROFILE_CAPS_GFX": 2,
+    "HGML_GPU_INSTANCE_PROFILE_CAPS_P2P": 1,
+    "HGML_GPU_INSTANCE_PROFILE_COUNT": 85,
+    "HGML_GPU_INTSTANCE_PROFILE_CAPS_P2P": 1,
+    "HGML_GSP_FIRMWARE_VERSION_BUF_SIZE": 64,
+    "HGML_HGFBC_SESSION_FLAG_CAPTURE_WITH_WAIT_INFINITE": 8,
+    "HGML_HGFBC_SESSION_FLAG_CAPTURE_WITH_WAIT_NO_WAIT": 4,
+    "HGML_HGFBC_SESSION_FLAG_CAPTURE_WITH_WAIT_TIMEOUT": 16,
+    "HGML_HGFBC_SESSION_FLAG_CLASSIFICATIONMAP_ENABLED": 2,
+    "HGML_HGFBC_SESSION_FLAG_DIFFMAP_ENABLED": 1,
+    "HGML_ICNLINK_LOW_POWER_THRESHOLD_MAX": 8191,
+    "HGML_ICNLINK_LOW_POWER_THRESHOLD_MIN": 1,
+    "HGML_ICNLINK_LOW_POWER_THRESHOLD_RESET": 4294967295,
+    "HGML_ICNLINK_MAX_LINKS": 32,
+    "HGML_ICNLINK_POWER_STATE_HIGH_SPEED": 0,
+    "HGML_ICNLINK_POWER_STATE_LOW": 1,
+    "HGML_INIT_FLAG_NO_ATTACH": 2,
+    "HGML_INIT_FLAG_NO_GPUS": 1,
+    "HGML_MAX_GPU_PERF_PSTATES": 16,
+    "HGML_MAX_GPU_UTILIZATIONS": 8,
+    "HGML_MAX_PHYSICAL_BRIDGE": 128,
+    "HGML_MAX_THERMAL_SENSORS_PER_GPU": 3,
+    "HGML_PCIE_LINK_MAX_SPEED_16000MBPS": 4,
+    "HGML_PCIE_LINK_MAX_SPEED_2500MBPS": 1,
+    "HGML_PCIE_LINK_MAX_SPEED_32000MBPS": 5,
+    "HGML_PCIE_LINK_MAX_SPEED_5000MBPS": 2,
+    "HGML_PCIE_LINK_MAX_SPEED_64000MBPS": 6,
+    "HGML_PCIE_LINK_MAX_SPEED_8000MBPS": 3,
+    "HGML_PCIE_LINK_MAX_SPEED_INVALID": 0,
+    "HGML_POWER_SCOPE_GPU": 0,
+    "HGML_POWER_SCOPE_MEMORY": 2,
+    "HGML_POWER_SCOPE_MODULE": 1,
+    "HGML_POWER_SOURCE_AC": 0,
+    "HGML_POWER_SOURCE_BATTERY": 1,
+    "HGML_POWER_SOURCE_UNDERSIZED": 2,
+    "HGML_SCHEDULER_SW_MAX_LOG_ENTRIES": 200,
+    "HGML_SINGLE_BIT_ECC": 0,
+    "HGML_SUPPORTED_VGPU_SCHEDULER_POLICY_COUNT": 3,
+    "HGML_SYSTEM_DRIVER_VERSION_BUFFER_SIZE": 80,
+    "HGML_SYSTEM_HGML_VERSION_BUFFER_SIZE": 80,
+    "HGML_TOPOLOGY_CPU": 40,
+    "HGML_VALUE_NOT_AVAILABLE": -1,
+    "HGML_VGPU_NAME_BUFFER_SIZE": 64,
+    "HGML_VGPU_PGPU_VIRTUALIZATION_CAP_MIGRATION_NO": 0,
+    "HGML_VGPU_PGPU_VIRTUALIZATION_CAP_MIGRATION_YES": 1,
+    "HGML_VGPU_VIRTUALIZATION_CAP_MIGRATION_NO": 0,
+    "HGML_VGPU_VIRTUALIZATION_CAP_MIGRATION_YES": 1,
+    "INVALID_GPU_INSTANCE_ID": 4294967295,
+    "INVALID_GPU_INSTANCE_PROFILE_ID": 4294967295,
+    "MAX_CLK_DOMAINS": 32
+  }
+}

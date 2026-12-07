@@ -1,0 +1,44 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: none
+  enable:
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - misspell
+    - gocritic
+    - revive
+    - gocyclo
+    - errorlint
+  settings:
+    gocritic:
+      disabled-checks:
+        - dupSubExpr
+    gocyclo:
+      min-complexity: 30
+    errorlint:
+      wraps: false
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters: [gocyclo, errcheck]
+    paths:
+      - "dep"
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  exclusions:
+    paths:
+      - "dep"
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
