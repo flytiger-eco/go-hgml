@@ -132,6 +132,29 @@ func TestArgumentForwarding(t *testing.T) {
 				t.Fatalf("got (%d,%d,%d) n=%d st=%v, want (1,2,3) 7 OK", gotErr, gotCtr, gotLoc, n, st)
 			}
 		}},
+		{"Device.GetFieldValues", func(t *testing.T) {
+			var gotIDs []int
+			dev := &hgmtest.Device{GetFieldValuesFunc: func(ids []int) ([]abi.FieldValue, abi.Status) {
+				gotIDs = ids
+				return []abi.FieldValue{{FieldID: 508}}, abi.OK
+			}}
+			fvs, st := dev.GetFieldValues([]int{508, 509})
+			if len(gotIDs) != 2 || gotIDs[0] != 508 || gotIDs[1] != 509 || len(fvs) != 1 || st != abi.OK {
+				t.Fatalf("got ids=%v fvs=%v st=%v, want forwarded ids [508 509]", gotIDs, fvs, st)
+			}
+		}},
+		{"Device.GetFieldValuesForScope", func(t *testing.T) {
+			var gotIDs []int
+			var gotScope uint32
+			dev := &hgmtest.Device{GetFieldValuesForScopeFunc: func(ids []int, scope uint32) ([]abi.FieldValue, abi.Status) {
+				gotIDs, gotScope = ids, scope
+				return []abi.FieldValue{{FieldID: 508, ScopeID: scope}}, abi.OK
+			}}
+			fvs, st := dev.GetFieldValuesForScope([]int{508}, 7)
+			if len(gotIDs) != 1 || gotIDs[0] != 508 || gotScope != 7 || len(fvs) != 1 || st != abi.OK {
+				t.Fatalf("got ids=%v scope=%d st=%v, want forwarded ids [508] and scope 7", gotIDs, gotScope, st)
+			}
+		}},
 		{"Device.SetIcnLinkUtilizationControl", func(t *testing.T) {
 			want := abi.IcnLinkUtilizationControl{Units: 1, PktFilter: 0xFF}
 			var gotLink, gotCtr uint

@@ -40,6 +40,16 @@ consolidated into a raw/product split before the first tag.
   `lib.MIGDevices()`), and topology aggregation (`TopologyMatrix`, `NearestGroups`,
   `P2PMatrix`, `lib.DevicesOnCPU`), plus ICN link enumeration (`dev.ICNLinks()`)
   and aggregation (`dev.ICNSummary()`).
+- **Field-value telemetry and ICN counters.** `dev.FieldValues()` and
+  `dev.FieldValuesForScope()` expose bulk HGML field-value samples with each
+  sample's own status preserved; `dev.ICNCounters()` sums the scope-aware
+  per-link ICN packet, byte and error counters into device-wide totals (raw
+  counts, no unit scaling), bounded by the present links. The `gpm` package
+  exports the full GPM metric ID enum (cache hit rates, decoder/JPEG/OFA
+  utilization and per-link ICN throughput) guarded by a header-parity test, and
+  `events.LastXID()` is a thin, stateless one-shot XID critical-error poll. The
+  raw `abi.Device` seam gains `GetFieldValues`/`GetFieldValuesForScope`; external
+  implementers of that interface must add them (source-breaking, pre-first-tag).
 - **Supporting packages.** `host/` (Linux sysfs NUMA/CPU topology), `hgmtest/`
   (function-field test doubles), and capability-gated domain subpackages `vgpu/`,
   `gpm/`, `cc/`, `events/`.

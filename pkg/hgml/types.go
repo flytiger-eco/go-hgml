@@ -157,3 +157,15 @@ func processInfosFromABI(in []abi.ProcessInfo) []ProcessInfo {
 	}
 	return out
 }
+
+// FieldValue is one field-value telemetry sample (hgmlFieldValue_t). Value
+// holds the C union decoded into independent Go fields (see FieldValueData);
+// read the field selected by ValueType. Return is the per-sample status and can
+// be non-OK even when the bulk call succeeds overall.
+type FieldValue = abi.FieldValue
+
+// FieldValueData holds the C hgmlValue_t union decoded into independent Go
+// fields. The fields are alternate decodings of the same C union storage, not
+// overlapping Go storage: writing UllVal does not change UIVal. Read the field
+// selected by FieldValue.ValueType.
+type FieldValueData = abi.FieldValueData

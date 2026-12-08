@@ -251,7 +251,7 @@ func (o *optionalFields) note(field string, err error) {
 // so it must degrade like NotSupported instead of failing the whole snapshot.
 func degradable(err error) bool {
 	code, ok := StatusOf(err)
-	return ok && (code == NotSupported || code == FunctionNotFound || code == InvalidArgument)
+	return ok && degradableStatus(code)
 }
 
 // absentCapability reports whether err signals an absent item (NotSupported

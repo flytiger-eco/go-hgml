@@ -111,6 +111,14 @@ type PCIDomain interface {
 type ICN interface {
 	ICNLinks() ([]*ICNLink, error)
 	ICNLink(link uint) (*ICNLink, error)
+	ICNCounters() (ICNCounters, error)
+}
+
+// Telemetry is the bulk field-value telemetry surface. Each sample carries its
+// own status; a nil error does not imply every sample succeeded.
+type Telemetry interface {
+	FieldValues(fieldIDs []int) ([]FieldValue, error)
+	FieldValuesForScope(fieldIDs []int, scopeID uint32) ([]FieldValue, error)
 }
 
 // ECC is the ECC mode and error-counter surface.
@@ -170,6 +178,7 @@ var (
 	_ Clocks    = (*Device)(nil)
 	_ PCIDomain = (*Device)(nil)
 	_ ICN       = (*Device)(nil)
+	_ Telemetry = (*Device)(nil)
 	_ ECC       = (*Device)(nil)
 	_ Processes = (*Device)(nil)
 	_ MIG       = (*Device)(nil)

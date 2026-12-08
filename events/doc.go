@@ -18,6 +18,12 @@
 // absent symbol (abi.FunctionNotFound, including the case where libhgml.so is
 // not loaded) or an explicit NotSupported reports (false, nil).
 //
+// A NotSupported status reports a firmware or driver capability limit, not an
+// SDK gap. Firmware may report NotSupported for some unrelated counters (for
+// example GetIcnLinkUtilizationCounter); that does not imply the event API is
+// unsupported. Judge event support with Supported and SupportedEventTypes on
+// their own.
+//
 // # Usage
 //
 // The library must be loaded and initialized (abi.Load + abi.Init, or the
@@ -28,6 +34,10 @@
 //	defer set.Free()
 //	set.Register(dev, events.EventXIDCriticalError|events.EventDoubleBitECCError)
 //	data, err := set.Wait(ctx, 5*time.Second)
+//
+// For a one-shot XID poll without managing a set, use LastXID:
+//
+//	code, ok, err := events.LastXID(ctx, dev, 5*time.Second)
 //
 // # Context-aware waiting
 //
