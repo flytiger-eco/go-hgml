@@ -123,6 +123,8 @@ func TestNilFuncPanics(t *testing.T) {
 		{"Device.GetCPUAffinityWithinScopeFunc", func() { dev.GetCPUAffinityWithinScope(0, 0) }},
 		{"Device.GetMemoryAffinityFunc", func() { dev.GetMemoryAffinity(0, 0) }},
 		{"Device.GetIcnLinkStateFunc", func() { dev.GetIcnLinkState(0) }},
+		{"Device.GetFieldValuesFunc", func() { dev.GetFieldValues(nil) }},
+		{"Device.GetFieldValuesForScopeFunc", func() { dev.GetFieldValuesForScope(nil, 0) }},
 		{"Device.GetIcnLinkVersionFunc", func() { dev.GetIcnLinkVersion(0) }},
 		{"Device.GetIcnLinkCapabilityFunc", func() { dev.GetIcnLinkCapability(0, 0) }},
 		{"Device.GetIcnLinkErrorCounterFunc", func() { dev.GetIcnLinkErrorCounter(0, 0) }},

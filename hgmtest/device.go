@@ -89,6 +89,8 @@ type Device struct {
 	GetCPUAffinityWithinScopeFunc          func(uint, abi.AffinityScope) ([]uint64, abi.Status)
 	GetMemoryAffinityFunc                  func(uint, abi.AffinityScope) ([]uint64, abi.Status)
 	GetIcnLinkStateFunc                    func(uint) (abi.EnableState, abi.Status)
+	GetFieldValuesFunc                     func([]int) ([]abi.FieldValue, abi.Status)
+	GetFieldValuesForScopeFunc             func([]int, uint32) ([]abi.FieldValue, abi.Status)
 	GetIcnLinkVersionFunc                  func(uint) (uint, abi.Status)
 	GetIcnLinkCapabilityFunc               func(uint, abi.IcnLinkCapability) (bool, abi.Status)
 	GetIcnLinkErrorCounterFunc             func(uint, abi.IcnLinkErrorCounter) (uint64, abi.Status)
@@ -761,6 +763,22 @@ func (d *Device) GetIcnLinkState(link uint) (abi.EnableState, abi.Status) {
 		panic("hgmtest: Device.GetIcnLinkStateFunc not set")
 	}
 	return d.GetIcnLinkStateFunc(link)
+}
+
+// GetFieldValues delegates to GetFieldValuesFunc.
+func (d *Device) GetFieldValues(fieldIDs []int) ([]abi.FieldValue, abi.Status) {
+	if d.GetFieldValuesFunc == nil {
+		panic("hgmtest: Device.GetFieldValuesFunc not set")
+	}
+	return d.GetFieldValuesFunc(fieldIDs)
+}
+
+// GetFieldValuesForScope delegates to GetFieldValuesForScopeFunc.
+func (d *Device) GetFieldValuesForScope(fieldIDs []int, scopeID uint32) ([]abi.FieldValue, abi.Status) {
+	if d.GetFieldValuesForScopeFunc == nil {
+		panic("hgmtest: Device.GetFieldValuesForScopeFunc not set")
+	}
+	return d.GetFieldValuesForScopeFunc(fieldIDs, scopeID)
 }
 
 // GetIcnLinkVersion delegates to GetIcnLinkVersionFunc.

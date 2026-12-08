@@ -27,9 +27,9 @@ const (
 // hgmlGpmMetricsGet_t layout the shipped library expects.
 const MaxMetrics = 250
 
-// Common GPM metric IDs (hgmlGpmMetricId_t). The full enum also covers
-// decoder/JPEG/OFA utilization, per-ICN-link throughput and cache hit rates;
-// pass those raw codes directly to Metrics.
+// GPM metric IDs (hgmlGpmMetricId_t). Named constants cover the full enum,
+// including decoder/JPEG/OFA utilization, per-ICN-link throughput and cache
+// hit rates; pass them to Metrics.
 const (
 	// MetricGraphicsUtil is HGML_GPM_METRIC_GRAPHICS_UTIL.
 	MetricGraphicsUtil = 1
@@ -158,6 +158,14 @@ type Metric struct {
 // sample1 is the earlier sample and sample2 the later one; rate metrics are
 // computed over the interval between them. The returned slice has one Metric
 // per requested ID, in request order, each carrying its own Err.
+//
+// Metric support varies by device and firmware; decoder/JPEG/OFA utilization,
+// per-link ICN throughput and cache hit rates are especially firmware-dependent.
+// A named constant does not imply support: callers must check each Metric.Err
+// (for example ErrNotSupported) and treat NaN values as unavailable. GPM is a
+// shared streaming resource: when another client has enabled streaming,
+// Capture (hgmlGpmSampleGet) returns an error carrying abi.InUse; manual
+// non-streaming sampling may yield NaN.
 func Metrics(sample1, sample2 *Sample, metricIDs []uint32) ([]Metric, error) {
 	if sample1 == nil || sample2 == nil {
 		return nil, wrap("Metrics", abi.InvalidArgument)

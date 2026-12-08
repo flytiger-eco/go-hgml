@@ -28,8 +28,9 @@ func (h handle) check() error {
 // Device is a handle to a single PPU device (whole card or MIG device). Obtain
 // one from Library.Device, Library.Devices or the MIG/chassis accessors. Its
 // methods are grouped by domain and implement the segregated consumer interfaces
-// Identity, Memory, Thermal, Power, Clocks, PCIDomain, ICN, ECC, Processes, MIG
-// and Fabric; depend on the narrow interface you need rather than *Device.
+// Identity, Memory, Thermal, Power, Clocks, PCIDomain, ICN, ECC, Processes, MIG,
+// Fabric and Telemetry; depend on the narrow interface you need rather than
+// *Device.
 //
 // Every accessor is a noun (Index, Memory, Temperature, ...) and every mutator a
 // verb (SetPowerLimit, SetPersistenceMode, ...). All return an error that is nil

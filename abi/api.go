@@ -156,6 +156,16 @@ type Device interface {
 	// ICNLink returns the link object for a link index (0..IcnLinkMaxLinks-1).
 	ICNLink(link uint) ICNLink
 
+	// Field-value telemetry
+	// GetFieldValues queries bulk field values at scope 0
+	// (hgmlDeviceGetFieldValues). Each sample carries its own Return.
+	GetFieldValues(fieldIDs []int) ([]FieldValue, Status)
+	// GetFieldValuesForScope queries field values at a scope ID
+	// (hgmlDeviceGetFieldValues with scopeId set). The scope selects the link
+	// for scope-aware ICN fields and is ignored elsewhere; see the package-level
+	// DeviceGetFieldValuesForScope for the full contract.
+	GetFieldValuesForScope(fieldIDs []int, scopeID uint32) ([]FieldValue, Status)
+
 	// Topology and peer-to-peer
 	GetTopologyCommonAncestor(other Device) (TopologyLevel, Status)
 	GetTopologyNearestGpus(level TopologyLevel) ([]Device, Status)
