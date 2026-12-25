@@ -8,8 +8,9 @@ vendored in this repository), and each module retains its original copyright
 notices and license terms — refer to the LICENSE and NOTICE files within each
 module for the applicable terms.
 
-At runtime the bindings load the T-Head SAIL management libraries libhgml.so
-and libuki.so via dlopen. These libraries are proprietary T-Head components
-distributed with the T-Head SAIL SDK/driver. They are provided separately at
-runtime (for example from the SDK installation on the node) and are NOT
-redistributed by this repository.
+At runtime the bindings load the T-Head SAIL management library libhgml.so
+via dlopen. libuki.so is a separate runtime dependency of libhgml.so, loaded
+transitively by the dynamic loader rather than by the bindings themselves.
+Both are proprietary T-Head components distributed with the T-Head SAIL
+SDK/driver. They are provided separately at runtime (for example from the SDK
+installation on the node) and are NOT redistributed by this repository.
